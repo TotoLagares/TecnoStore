@@ -1,5 +1,4 @@
 // Service: envío de mails con nodemailer
-// Ver contrato en specs/03-api-contract.md (sección "Envío de mails").
 //
 // Elige el transporte según la configuración:
 //   - NODE_ENV=test   -> transporte en memoria (no sale nada a la red) y cada

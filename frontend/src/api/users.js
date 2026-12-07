@@ -1,4 +1,4 @@
-// Endpoints de /api/users (solo admin)
+// Endpoints de /api/users y alta de cuentas (solo admin)
 import { request } from './client';
 
 export async function getUsers() {
@@ -6,8 +6,13 @@ export async function getUsers() {
   return json.data;
 }
 
-// role: 'admin' | 'cliente'
-export async function updateUserRole(id, role) {
-  const json = await request(`/users/${id}/role`, { method: 'PATCH', body: { role } });
+// No hay registro público: un admin con sesión da de alta otra cuenta de admin.
+export async function createUser(data) {
+  const json = await request('/auth/register', { method: 'POST', body: data });
   return json.data;
+}
+
+export async function deleteUser(id) {
+  const json = await request(`/users/${id}`, { method: 'DELETE' });
+  return json.message;
 }

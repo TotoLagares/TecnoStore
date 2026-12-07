@@ -20,7 +20,7 @@ function navClass({ isActive }) {
 }
 
 export default function Navbar() {
-  const { isAuthenticated, isAdmin, logout } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,8 +45,8 @@ export default function Navbar() {
 
   const authActions = isAuthenticated ? (
     <>
-      <Button to={isAdmin ? '/admin' : '/mi-cuenta'} variant="secondary" size="sm">
-        {isAdmin ? 'Panel' : 'Mi cuenta'}
+      <Button to="/admin" variant="secondary" size="sm">
+        Panel
       </Button>
       <Button variant="secondary" size="sm" onClick={handleLogout}>
         Salir

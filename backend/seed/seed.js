@@ -11,8 +11,6 @@
 // Las fotos de los productos están en backend/public/productos y el back las
 // sirve en /img/productos/<archivo>.
 //
-// Ver specs/02-data-model.md (sección "Datos precargados").
-//
 // Uso: npm run seed   (desde backend/, con MONGO_URI configurado en .env)
 
 require('dotenv').config();

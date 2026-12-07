@@ -1,5 +1,5 @@
-// Validaciones del front. Usan las MISMAS reglas que el backend
-// (ver specs/03-api-contract.md), así el usuario ve el error antes de enviar.
+// Validaciones del front. Usan las MISMAS reglas que el backend,
+// así el usuario ve el error antes de enviar.
 // Cada función validateX recibe los valores del formulario y devuelve un
 // objeto { campo: mensaje } solo con los campos que tienen error.
 

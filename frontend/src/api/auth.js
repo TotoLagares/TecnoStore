@@ -6,11 +6,6 @@ export async function login(email, password) {
   return json.data; // { token, user }
 }
 
-export async function register(data) {
-  const json = await request('/auth/register', { method: 'POST', body: data });
-  return json.data;
-}
-
 // redirectOn401 = false: al validar la sesión guardada, un 401 solo la limpia.
 export async function getMe({ redirectOn401 = true } = {}) {
   const json = await request('/auth/me', { redirectOn401 });

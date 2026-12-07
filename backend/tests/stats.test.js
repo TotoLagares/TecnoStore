@@ -1,4 +1,4 @@
-// Tests de /api/stats (ver specs/03-api-contract.md, sección Métricas)
+// Tests de /api/stats
 
 const { describe, it, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');

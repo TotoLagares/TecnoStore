@@ -1,5 +1,4 @@
 // Controller: Inquiries (consultas de contacto)
-// Ver contrato en specs/03-api-contract.md (sección Consultas / Contacto)
 const inquiryService = require('../services/inquiry.service');
 const asyncHandler = require('../utils/asyncHandler');
 

@@ -1,4 +1,4 @@
-// Definición de todas las rutas de la app (ver specs/04-frontend.md).
+// Definición de todas las rutas de la app.
 import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
@@ -16,10 +16,8 @@ import UsersPage from './pages/admin/UsersPage';
 import ConfirmPasswordChangePage from './pages/auth/ConfirmPasswordChangePage';
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
 import LoginPage from './pages/auth/LoginPage';
-import RegisterPage from './pages/auth/RegisterPage';
 import ResetPasswordPage from './pages/auth/ResetPasswordPage';
 import AboutPage from './pages/public/AboutPage';
-import AccountPage from './pages/public/AccountPage';
 import CatalogPage from './pages/public/CatalogPage';
 import ContactPage from './pages/public/ContactPage';
 import HomePage from './pages/public/HomePage';
@@ -38,23 +36,19 @@ export default function App() {
           <Route path="/productos/:id" element={<ProductDetailPage />} />
           <Route path="/nosotros" element={<AboutPage />} />
           <Route path="/contacto" element={<ContactPage />} />
-          <Route element={<ProtectedRoute />}>
-            <Route path="/mi-cuenta" element={<AccountPage />} />
-          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         {/* Autenticación */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/registro" element={<RegisterPage />} />
           <Route path="/recuperar-contrasena" element={<ForgotPasswordPage />} />
           <Route path="/restablecer-contrasena" element={<ResetPasswordPage />} />
           <Route path="/confirmar-contrasena" element={<ConfirmPasswordChangePage />} />
         </Route>
 
-        {/* Panel de administración (requiere sesión de admin) */}
-        <Route element={<ProtectedRoute adminOnly />}>
+        {/* Panel de administración (requiere sesión) */}
+        <Route element={<ProtectedRoute />}>
           <Route element={<AdminLayout />}>
             <Route path="/admin" element={<DashboardPage />} />
             <Route path="/admin/productos" element={<ProductsPage />} />

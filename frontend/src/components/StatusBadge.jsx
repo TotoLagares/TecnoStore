@@ -1,4 +1,4 @@
-// Etiqueta de estado en mono (consultas, publicaciones y roles de usuario).
+// Etiqueta de estado en mono (consultas, publicaciones y categorías).
 import styles from './StatusBadge.module.css';
 
 // Texto y color de cada estado posible.
@@ -10,8 +10,6 @@ const STATUSES = {
   oculta: { text: 'Oculta', tone: 'neutral' },
   activa: { text: 'Activa', tone: 'ok' },
   inactiva: { text: 'Inactiva', tone: 'neutral' },
-  admin: { text: 'Admin', tone: 'ok' },
-  cliente: { text: 'Cliente', tone: 'neutral' },
 };
 
 export default function StatusBadge({ status }) {

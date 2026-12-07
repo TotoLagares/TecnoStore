@@ -2,7 +2,6 @@
 # Uso: correr `npm run seed` y `npm run dev` en backend/, y después hacer clic
 # en "Send Request" arriba de cada bloque, en orden. El login guarda el token
 # en una variable y los requests siguientes lo reutilizan.
-# Contrato completo: specs/03-api-contract.md
 
 @baseUrl = http://localhost:4000
 @api = {{baseUrl}}/api
@@ -34,8 +33,9 @@ Content-Type: application/json
   "password": "incorrecta1"
 }
 
-### Registrar un admin nuevo -> 201 (409 si el email ya existe)
+### Registrar un admin nuevo (solo con token de admin) -> 201 (409 si el email ya existe)
 POST {{api}}/auth/register
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -46,8 +46,21 @@ Content-Type: application/json
   "password": "Clave1234"
 }
 
+### Registro sin token -> 401 (no hay registro público)
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Intruso",
+  "lastName": "Anónimo",
+  "email": "intruso@example.com",
+  "phone": "+54 11 5555-0000",
+  "password": "Clave1234"
+}
+
 ### Registro inválido -> 400 con errors[]
 POST {{api}}/auth/register
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {

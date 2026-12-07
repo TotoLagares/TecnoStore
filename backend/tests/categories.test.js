@@ -1,4 +1,4 @@
-// Tests de /api/categories (ver specs/03-api-contract.md, sección Categorías)
+// Tests de /api/categories
 
 const { describe, it, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');

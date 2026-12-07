@@ -1,4 +1,4 @@
-/* Sistema de diseño "Ficha técnica" (ver specs/04-frontend.md).
+/* Sistema de diseño "Ficha técnica".
    Breakpoints (mobile-first): 640px, 960px y 1200px.
    Las variables CSS no se pueden usar dentro de @media, por eso los
    breakpoints se escriben a mano en cada archivo. */

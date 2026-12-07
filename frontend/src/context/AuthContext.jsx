@@ -1,4 +1,4 @@
-// Sesión del usuario (admin o cliente): token + datos del usuario.
+// Sesión del administrador: token + datos del usuario.
 // Se guarda en localStorage para no perder la sesión al recargar.
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -106,8 +106,6 @@ export function AuthProvider({ children }) {
     checking,
     sessionExpired,
     isAuthenticated: Boolean(token),
-    // Solo los admins entran al panel; las cuentas nuevas son de cliente.
-    isAdmin: Boolean(token) && user?.role === 'admin',
     login,
     logout,
     updateUser,

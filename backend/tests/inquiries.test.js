@@ -1,4 +1,4 @@
-// Tests de /api/inquiries (ver specs/03-api-contract.md, sección Consultas / Contacto)
+// Tests de /api/inquiries
 
 const { describe, it, before, after, beforeEach, mock } = require('node:test');
 const assert = require('node:assert/strict');

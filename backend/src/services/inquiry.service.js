@@ -1,5 +1,4 @@
 // Service: Inquiries (consultas de contacto)
-// Ver contrato en specs/03-api-contract.md (sección Consultas / Contacto)
 
 const Inquiry = require('../models/Inquiry');
 const BusinessInfo = require('../models/BusinessInfo');

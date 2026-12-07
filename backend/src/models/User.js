@@ -13,9 +13,10 @@ const userSchema = new mongoose.Schema(
     },
     phone: { type: String, required: true, trim: true },
     passwordHash: { type: String, required: true, select: false },
-    // Las cuentas nuevas son de "cliente": no entran al panel. Los admins se
-    // cargan con el seed (o cambiando el rol en la base).
-    role: { type: String, enum: ['admin', 'cliente'], default: 'cliente' },
+    // Todas las cuentas son de administrador: el visitante usa el sitio sin
+    // cuenta. El primer admin lo carga el seed y los demás los da de alta un
+    // admin desde el panel (POST /auth/register).
+    role: { type: String, enum: ['admin'], default: 'admin' },
     resetToken: { type: String, select: false },
     resetTokenExpires: { type: Date, select: false },
     // Cambio de contraseña pendiente: la nueva queda guardada (hasheada) hasta

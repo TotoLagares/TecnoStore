@@ -1,5 +1,4 @@
 // Controller: Products
-// Ver contrato en specs/03-api-contract.md (sección Productos / Publicaciones)
 const productService = require('../services/product.service');
 const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/ApiError');

@@ -1,5 +1,4 @@
 // Service: Auth
-// Ver contrato en specs/03-api-contract.md (sección Auth)
 
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');

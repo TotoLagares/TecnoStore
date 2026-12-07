@@ -1,21 +1,21 @@
-// Usuarios del panel: todas las cuentas registradas. Un admin puede hacer
-// admin a un cliente (o quitarle el permiso a otro admin). No puede cambiar su propio rol.
+// Usuarios del panel: las cuentas de administrador. Un admin puede dar de alta
+// otra cuenta (es el único registro del sistema) o eliminar la de otro admin.
+// No puede eliminar la propia.
 import { useState } from 'react';
-import { getUsers, updateUserRole } from '../../api/users';
+import { deleteUser, getUsers } from '../../api/users';
 import Button from '../../components/Button';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import EmptyState from '../../components/EmptyState';
 import ErrorState from '../../components/ErrorState';
 import Spinner from '../../components/Spinner';
-import StatusBadge from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { useAuth } from '../../context/AuthContext';
 import useFetch from '../../hooks/useFetch';
 import { formatDate } from '../../utils/format';
 import admin from './Admin.module.css';
+import UserFormModal from './UserFormModal';
 
-function UserRow({ user, isMe, onChangeRole }) {
-  const isAdmin = user.role === 'admin';
+function UserRow({ user, isMe, onDelete }) {
   return (
     <tr>
       <td data-label="Nombre" className={admin.name}>
@@ -26,17 +26,14 @@ function UserRow({ user, isMe, onChangeRole }) {
       <td data-label="Teléfono" className={admin.mono}>
         {user.phone}
       </td>
-      <td data-label="Registro" className={admin.muted}>
+      <td data-label="Alta" className={admin.muted}>
         {formatDate(user.createdAt)}
-      </td>
-      <td data-label="Rol">
-        <StatusBadge status={user.role} />
       </td>
       <td className={admin.plain}>
         {!isMe && (
           <div className={admin.actions}>
-            <Button variant="secondary" size="sm" onClick={() => onChangeRole(user)}>
-              {isAdmin ? 'Quitar admin' : 'Hacer admin'}
+            <Button variant="danger" size="sm" onClick={() => onDelete(user)}>
+              Eliminar
             </Button>
           </div>
         )}
@@ -49,22 +46,27 @@ export default function UsersPage() {
   const { user: me } = useAuth();
   const { showToast } = useToast();
   const { data: users, loading, error, reload } = useFetch(getUsers, []);
-  const [toChange, setToChange] = useState(null);
-  const [saving, setSaving] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [toDelete, setToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
-  const newRole = toChange?.role === 'admin' ? 'cliente' : 'admin';
+  function handleSaved() {
+    setCreating(false);
+    showToast('Administrador creado');
+    reload();
+  }
 
-  async function handleConfirm() {
-    setSaving(true);
+  async function handleDelete() {
+    setDeleting(true);
     try {
-      await updateUserRole(toChange._id, newRole);
-      showToast(newRole === 'admin' ? 'Ahora es administrador' : 'Ya no es administrador');
+      await deleteUser(toDelete._id);
+      showToast('Administrador eliminado');
       reload();
     } catch (err) {
       showToast(err.message, 'error');
     } finally {
-      setSaving(false);
-      setToChange(null);
+      setDeleting(false);
+      setToDelete(null);
     }
   }
 
@@ -81,8 +83,7 @@ export default function UsersPage() {
               <th scope="col">Nombre</th>
               <th scope="col">Email</th>
               <th scope="col">Teléfono</th>
-              <th scope="col">Registro</th>
-              <th scope="col">Rol</th>
+              <th scope="col">Alta</th>
               <th scope="col">
                 <span className="visually-hidden">Acciones</span>
               </th>
@@ -94,7 +95,7 @@ export default function UsersPage() {
                 key={user._id}
                 user={user}
                 isMe={me && user._id === me._id}
-                onChangeRole={setToChange}
+                onDelete={setToDelete}
               />
             ))}
           </tbody>
@@ -102,30 +103,31 @@ export default function UsersPage() {
       </div>
     );
 
-  const name = toChange ? `${toChange.firstName} ${toChange.lastName}` : '';
+  const name = toDelete ? `${toDelete.firstName} ${toDelete.lastName}` : '';
 
   return (
     <>
       <div className={admin.toolbar}>
         <p className={admin.count}>
-          {users ? `${users.length} ${users.length === 1 ? 'cuenta' : 'cuentas'}` : ''}
+          {users ? `${users.length} ${users.length === 1 ? 'administrador' : 'administradores'}` : ''}
         </p>
+        <Button variant="dark" onClick={() => setCreating(true)}>
+          Nuevo administrador
+        </Button>
       </div>
 
       {content}
 
+      <UserFormModal open={creating} onClose={() => setCreating(false)} onSaved={handleSaved} />
+
       <ConfirmDialog
-        open={Boolean(toChange)}
-        title={newRole === 'admin' ? 'Hacer administrador' : 'Quitar administrador'}
-        message={
-          newRole === 'admin'
-            ? `${name} va a poder entrar al panel y modificar publicaciones, categorías, consultas y datos del comercio.`
-            : `${name} ya no va a poder entrar al panel.`
-        }
-        confirmLabel={newRole === 'admin' ? 'Hacer admin' : 'Quitar admin'}
-        loading={saving}
-        onConfirm={handleConfirm}
-        onCancel={() => setToChange(null)}
+        open={Boolean(toDelete)}
+        title="Eliminar administrador"
+        message={`${name} ya no va a poder entrar al panel. ¿Seguro que querés eliminar su cuenta?`}
+        confirmLabel="Eliminar"
+        loading={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => setToDelete(null)}
       />
     </>
   );

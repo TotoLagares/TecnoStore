@@ -1,5 +1,5 @@
 // Tests transversales: manejo de errores, datos sensibles y seguridad de los
-// endpoints protegidos (ver specs/03-api-contract.md, Convenciones y Códigos de error)
+// endpoints protegidos.
 
 const { describe, it, before, after, mock } = require('node:test');
 const assert = require('node:assert/strict');
@@ -144,7 +144,8 @@ describe('Ninguna respuesta incluye passwordHash / resetToken', () => {
     };
     const respuestas = [];
 
-    respuestas.push(await request(app).post('/api/auth/register').send(usuario));
+    const admin = await h.crearAdmin();
+    respuestas.push(await request(app).post('/api/auth/register').set(h.auth(admin.token)).send(usuario));
     const login = await request(app).post('/api/auth/login').send({ email: usuario.email, password: usuario.password });
     respuestas.push(login);
     const token = login.body.data.token;

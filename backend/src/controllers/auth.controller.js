@@ -1,5 +1,4 @@
 // Controller: Auth
-// Ver contrato en specs/03-api-contract.md (sección Auth)
 const authService = require('../services/auth.service');
 const asyncHandler = require('../utils/asyncHandler');
 

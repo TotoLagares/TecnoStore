@@ -1,5 +1,4 @@
 // Service: Stats (métricas para el dashboard del panel)
-// Ver contrato en specs/03-api-contract.md (sección Métricas)
 
 const Product = require('../models/Product');
 const Category = require('../models/Category');

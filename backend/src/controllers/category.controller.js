@@ -1,5 +1,4 @@
 // Controller: Categories
-// Ver contrato en specs/03-api-contract.md (sección Categorías)
 const categoryService = require('../services/category.service');
 const asyncHandler = require('../utils/asyncHandler');
 const { requireAuth } = require('../utils/authContext');

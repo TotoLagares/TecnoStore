@@ -1,5 +1,4 @@
 // Controller: Business Info
-// Ver contrato en specs/03-api-contract.md (sección Información institucional)
 const businessInfoService = require('../services/businessInfo.service');
 const asyncHandler = require('../utils/asyncHandler');
 

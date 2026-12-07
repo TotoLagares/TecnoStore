@@ -1,4 +1,5 @@
-// Login (admin o cliente). El admin va al panel; el cliente, a Mi cuenta.
+// Login del administrador: al ingresar va al panel.
+// No hay registro público: las cuentas nuevas las crea un admin desde Usuarios.
 // ?next=<ruta> vuelve a esa ruta después de ingresar (solo rutas internas).
 // ?expired=1 avisa que la sesión venció; ?restablecida=1, que se cambió la contraseña.
 import { useState } from 'react';
@@ -14,7 +15,7 @@ import styles from './Auth.module.css';
 
 export default function LoginPage() {
   useDocumentTitle('Ingresar');
-  const { login, isAuthenticated, isAdmin } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const [searchParams] = useSearchParams();
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState('');
@@ -22,8 +23,7 @@ export default function LoginPage() {
   const { values, errors, submitting } = form;
 
   const next = searchParams.get('next');
-  const home = isAdmin ? '/admin' : '/mi-cuenta';
-  const target = isSafeInternalPath(next) ? next : home;
+  const target = isSafeInternalPath(next) ? next : '/admin';
 
   // Con sesión iniciada no tiene sentido el login: se va directo al destino.
   if (isAuthenticated) return <Navigate to={target} replace />;
@@ -102,7 +102,6 @@ export default function LoginPage() {
 
       <div className={styles.links}>
         <Link to="/recuperar-contrasena">¿Olvidaste tu contraseña?</Link>
-        <Link to="/registro">Crear cuenta</Link>
       </div>
     </>
   );

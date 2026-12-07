@@ -1,5 +1,4 @@
 // Service: Categories
-// Ver contrato en specs/03-api-contract.md (sección Categorías)
 
 const Category = require('../models/Category');
 const Product = require('../models/Product');

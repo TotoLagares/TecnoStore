@@ -22,8 +22,8 @@ function getAuthUser(req) {
   }
 }
 
-// Exige un admin: sin token → 401; con cuenta de cliente → 403.
-// Igual que requireAdmin, el rol se lee de la base.
+// Exige un admin: sin token → 401; si la cuenta ya no existe → 403.
+// Igual que requireAdmin, el usuario se lee de la base.
 async function requireAuth(req) {
   const user = getAuthUser(req);
   if (!user) {

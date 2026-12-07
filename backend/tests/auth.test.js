@@ -1,4 +1,4 @@
-// Tests de /api/auth (ver specs/03-api-contract.md, sección Auth)
+// Tests de /api/auth
 
 const { describe, it, before, after, beforeEach, mock } = require('node:test');
 const assert = require('node:assert/strict');
@@ -18,7 +18,15 @@ const usuarioValido = (extra = {}) => ({
   ...extra,
 });
 
-const registrar = (body) => request(app).post('/api/auth/register').send(body);
+// No hay registro público: las cuentas nuevas las da de alta un admin con sesión.
+let adminToken;
+const registrar = (body, token = adminToken) => {
+  const pedido = request(app).post('/api/auth/register');
+  return (token ? pedido.set(h.auth(token)) : pedido).send(body);
+};
+const conAdmin = async () => {
+  adminToken = (await h.crearAdmin()).token;
+};
 const login = (email, password) => request(app).post('/api/auth/login').send({ email, password });
 
 before(h.conectar);
@@ -26,6 +34,8 @@ after(h.desconectar);
 beforeEach(h.limpiarBase);
 
 describe('POST /api/auth/register', () => {
+  beforeEach(conAdmin);
+
   it('crea el usuario y responde 201 con data: user (sin datos sensibles)', async () => {
     const res = await registrar(usuarioValido());
     assert.equal(res.status, 201);
@@ -49,38 +59,22 @@ describe('POST /api/auth/register', () => {
     assert.equal(res.body.data.email, 'juan.perez+tienda@gmail.com');
   });
 
-  it('la cuenta nueva es de cliente, no de admin', async () => {
+  it('sin token → 401: no hay registro público', async () => {
+    const res = await registrar(usuarioValido(), null);
+    assert.equal(res.status, 401);
+    assert.equal(await modelos.User.countDocuments({ email: 'juan@tecnostore.test' }), 0);
+  });
+
+  it('con un token inválido → 401', async () => {
+    assert.equal((await registrar(usuarioValido(), 'token-trucho')).status, 401);
+  });
+
+  it('la cuenta nueva es de admin y puede usar el panel', async () => {
     const res = await registrar(usuarioValido());
-    assert.equal(res.body.data.role, 'cliente');
-  });
+    assert.equal(res.body.data.role, 'admin');
 
-  it('ignora un role enviado en el body (no se puede registrar como admin)', async () => {
-    const res = await registrar(usuarioValido({ role: 'admin' }));
-    assert.equal(res.status, 201);
-    assert.equal(res.body.data.role, 'cliente');
-  });
-
-  it('un cliente puede ver y editar su perfil pero no usar el panel (403)', async () => {
-    await registrar(usuarioValido());
     const token = (await login('juan@tecnostore.test', 'Clave1234')).body.data.token;
-
-    assert.equal((await request(app).get('/api/auth/me').set(h.auth(token))).status, 200);
-    assert.equal(
-      (await request(app).put('/api/auth/me').set(h.auth(token)).send({ firstName: 'Juana' })).status,
-      200
-    );
-    const prohibidos = [
-      request(app).get('/api/stats'),
-      request(app).get('/api/products/admin'),
-      request(app).get('/api/inquiries'),
-      request(app).get('/api/categories?all=true'),
-      request(app).post('/api/categories').send({ name: 'Nueva', description: 'Una categoría' }),
-      request(app).put('/api/business-info').send({}),
-    ];
-    for (const pedido of prohibidos) {
-      const res = await pedido.set(h.auth(token));
-      assert.equal(res.status, 403, `${res.req.method} ${res.req.path} → ${res.status}`);
-    }
+    assert.equal((await request(app).get('/api/stats').set(h.auth(token))).status, 200);
   });
 
   it('permite hacer login con el usuario recién registrado', async () => {
@@ -151,7 +145,7 @@ describe('POST /api/auth/register', () => {
     const enBase = await modelos.User.findOne({ email: 'juan@tecnostore.test' }).select(
       '+passwordHash +resetToken'
     );
-    assert.equal(enBase.role, 'cliente');
+    assert.equal(enBase.role, 'admin');
     assert.notEqual(enBase.passwordHash, 'hash-inyectado');
     assert.ok(!enBase.resetToken);
 
@@ -162,6 +156,7 @@ describe('POST /api/auth/register', () => {
 
 describe('POST /api/auth/login', () => {
   beforeEach(async () => {
+    await conAdmin();
     await registrar(usuarioValido());
   });
 

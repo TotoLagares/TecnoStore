@@ -3,6 +3,7 @@ const router = express.Router();
 
 const authController = require('../../controllers/auth.controller');
 const verifyToken = require('../../middlewares/auth.middleware');
+const requireAdmin = require('../../middlewares/requireAdmin.middleware');
 const validateRequest = require('../../utils/validateRequest');
 const {
   registerRules,
@@ -13,7 +14,8 @@ const {
   confirmPasswordChangeRules,
 } = require('../../validators/auth.validator');
 
-router.post('/register', registerRules, validateRequest, authController.register);
+// Solo un admin con sesión puede dar de alta otra cuenta (no hay registro público).
+router.post('/register', verifyToken, requireAdmin, registerRules, validateRequest, authController.register);
 router.post('/login', loginRules, validateRequest, authController.login);
 router.get('/me', verifyToken, authController.me);
 router.put('/me', verifyToken, updateMeRules, validateRequest, authController.updateMe);

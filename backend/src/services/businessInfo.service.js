@@ -1,5 +1,4 @@
 // Service: Business Info
-// Ver contrato en specs/03-api-contract.md (sección Información institucional)
 //
 // BusinessInfo es un documento singleton: nunca hay más de uno. `get` no lo
 // crea (businessName es requerido y no tenemos un valor razonable para

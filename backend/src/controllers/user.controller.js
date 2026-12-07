@@ -7,8 +7,7 @@ exports.list = asyncHandler(async function list(req, res) {
   res.json({ data: users });
 });
 
-exports.updateRole = asyncHandler(async function updateRole(req, res) {
-  const user = await userService.updateRole(req.params.id, req.body.role, req.userId);
-  const message = user.role === 'admin' ? 'Ahora es administrador' : 'Ya no es administrador';
-  res.json({ data: user, message });
+exports.remove = asyncHandler(async function remove(req, res) {
+  await userService.remove(req.params.id, req.userId);
+  res.json({ message: 'Usuario eliminado correctamente' });
 });

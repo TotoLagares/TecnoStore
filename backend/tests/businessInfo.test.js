@@ -1,4 +1,4 @@
-// Tests de /api/business-info (ver specs/03-api-contract.md, sección Información institucional)
+// Tests de /api/business-info
 
 const { describe, it, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');

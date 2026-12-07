@@ -1,5 +1,4 @@
 // Mi perfil: datos personales y cambio de contraseña, cada bloque con su botón Guardar.
-// Se usa en el panel (/admin/perfil) y en Mi cuenta (/mi-cuenta) para los clientes.
 // El cambio de contraseña se confirma desde un link que llega por mail.
 import { useState } from 'react';
 import { updateMe } from '../../api/auth';
